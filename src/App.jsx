@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addTask, toggleTask, removeTask, countActive } from './tasks'
 import { track, onFlag } from './analytics'
+import { setMonitoringUser } from './monitoring'
 import './App.css'
 
 const STORAGE_KEY = 'study-tasks'
@@ -19,6 +20,7 @@ function App() {
   const [tasks, setTasks] = useState(loadTasks)
   const [title, setTitle] = useState('')
   const [showProgress, setShowProgress] = useState(false)
+  const [user, setUser] = useState(null)
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
@@ -47,6 +49,24 @@ function App() {
   const handleDelete = (task) => {
     track('task_deleted', { was_done: task.done })
     setTasks(removeTask(tasks, task.id))
+  }
+
+  // Імітація входу: передаємо контекст користувача в Sentry
+  const handleLogin = () => {
+    const userData = { id: '46001', email: 'student@lpnu.ua', segment: 'student' }
+    setUser(userData)
+    setMonitoringUser(userData)
+  }
+
+  // Вихід: очищаємо контекст, щоб не змішувати сесії
+  const handleLogout = () => {
+    setUser(null)
+    setMonitoringUser(null)
+  }
+
+  // Навмисна критична помилка для перевірки Sentry
+  const throwTestError = () => {
+    throw new Error('Sentry Test Error: критичний збій у компоненті App')
   }
 
   return (
@@ -108,6 +128,21 @@ function App() {
           </span>
         </div>
       )}
+      <div className="dev-panel">
+        <span className="dev-user">{user ? `Користувач: ${user.email}` : 'Гість'}</span>
+        {user ? (
+          <button className="btn btn-small" onClick={handleLogout}>
+            Вийти
+          </button>
+        ) : (
+          <button className="btn btn-small" onClick={handleLogin}>
+            Увійти
+          </button>
+        )}
+        <button className="btn btn-small btn-danger" onClick={throwTestError}>
+          Break the World
+        </button>
+      </div>
     </main>
   )
 }
