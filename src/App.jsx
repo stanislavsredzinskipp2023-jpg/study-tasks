@@ -29,7 +29,7 @@ function App() {
 
   return (
     <main className="app">
-      <h1 className="title">Мої навчальні завдання</h1>
+      <h1 className="title">Завдання на тиждень</h1>
 
       <form className="task-form" onSubmit={handleSubmit}>
         <input
