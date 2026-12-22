@@ -1,0 +1,56 @@
+name: CI/CD Pipeline
+
+# Тригери: push у main/develop та кожен pull request у ці гілки
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Отримання коду з репозиторію
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Налаштування середовища Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      # Встановлення залежностей строго за package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # Статичний аналіз коду
+      - name: Run linter
+        run: npm run lint
+
+      # Перевірка форматування
+      - name: Check formatting
+        run: npm run format:check
+
+      # Запуск Unit- та інтеграційних тестів
+      - name: Run unit tests
+        run: npx vitest run
+
+      # Збірка продуктового артефакту
+      - name: Build for production
+        run: npm run build
+
+      # Збереження артефакту збірки
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

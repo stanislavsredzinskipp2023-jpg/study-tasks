@@ -1,3 +1,5 @@
+[![CI/CD Pipeline](https://github.com/stanislavsredzinskipp2023-jpg/study-tasks/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/stanislavsredzinskipp2023-jpg/study-tasks/actions/workflows/ci-cd.yml)
+
 # Study Tasks — список навчальних завдань
 
 Простий React-застосунок для ведення списку навчальних завдань.
