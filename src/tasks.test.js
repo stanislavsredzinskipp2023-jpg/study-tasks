@@ -1,11 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import {
-  createTask,
-  addTask,
-  toggleTask,
-  removeTask,
-  countActive,
-} from './tasks'
+import { createTask, addTask, toggleTask, removeTask, countActive } from './tasks'
 
 // Unit-тести бізнес-логіки (чисті функції з tasks.js)
 describe('tasks.js — бізнес-логіка', () => {

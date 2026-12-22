@@ -1,34 +1,36 @@
-import { useEffect, useState } from "react";
-import { addTask, toggleTask, removeTask, countActive } from "./tasks";
-import "./App.css";
+import { useEffect, useState } from 'react'
+import { addTask, toggleTask, removeTask, countActive } from './tasks'
+import './App.css'
 
-const STORAGE_KEY = "study-tasks";
+const STORAGE_KEY = 'study-tasks'
+const APP_STATUS = import.meta.env.VITE_APP_STATUS
 
 function loadTasks() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return saved ? JSON.parse(saved) : []
   } catch {
-    return [];
+    return []
   }
 }
 
 function App() {
-  const [tasks, setTasks] = useState(loadTasks);
-  const [title, setTitle] = useState("");
+  const [tasks, setTasks] = useState(loadTasks)
+  const [title, setTitle] = useState('')
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   const handleSubmit = (event) => {
-    event.preventDefault();
-    setTasks(addTask(tasks, title));
-    setTitle("");
-  };
+    event.preventDefault()
+    setTasks(addTask(tasks, title))
+    setTitle('')
+  }
 
   return (
     <main className="app">
+      <div className="app-badge">Mode: {APP_STATUS}</div>
       <h1 className="title">Мій план навчання</h1>
 
       <form className="task-form" onSubmit={handleSubmit}>
@@ -49,7 +51,7 @@ function App() {
       ) : (
         <ul className="task-list">
           {tasks.map((task) => (
-            <li key={task.id} className={task.done ? "task done" : "task"}>
+            <li key={task.id} className={task.done ? 'task done' : 'task'}>
               <label>
                 <input
                   type="checkbox"
@@ -72,7 +74,7 @@ function App() {
 
       <p className="counter">Залишилось: {countActive(tasks)}</p>
     </main>
-  );
+  )
 }
 
-export default App;
+export default App

@@ -57,14 +57,14 @@ describe('App — інтеграційні тести', () => {
     addViaForm('Зберегти мене')
     expect(setItemSpy).toHaveBeenCalledWith(
       'study-tasks',
-      expect.stringContaining('Зберегти мене')
+      expect.stringContaining('Зберегти мене'),
     )
   })
 
   it('завантажує збережені завдання з localStorage при старті', () => {
     localStorage.setItem(
       'study-tasks',
-      JSON.stringify([{ id: 'x1', title: 'Зі сховища', done: false }])
+      JSON.stringify([{ id: 'x1', title: 'Зі сховища', done: false }]),
     )
     render(<App />)
     expect(screen.getByText('Зі сховища')).toBeDefined()
